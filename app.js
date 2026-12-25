@@ -2,7 +2,7 @@ import { DOORS, LANGS, PLAN, ROOMS, UI } from './data.js';
 import { Flat, Round, Strip, clamp, ease, loader, mix, near, orbit, project } from './view.js';
 
 const $ = (s) => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(pointer: coarse)').matches, query = new URLSearchParams(location.search), NS = 'http://www.w3.org/2000/svg';
-const [HOUSE, FILES] = await Promise.all(['rooms.json', 'files.json'].map((f) => fetch(`${f}?v=1`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); }))).catch(() => { $('.loader p').textContent = UI.failed.en; return []; });
+const [HOUSE, FILES] = await Promise.all(['rooms.json', 'files.json'].map((f) => fetch(`${f}?v=2`).then((r) => { if (!r.ok) throw new Error(f); return r.json(); }))).catch(() => { $('.loader p').textContent = UI.failed.en; return []; });
 if (!HOUSE) throw new Error('data');
 const BOX = HOUSE.rooms, roomOf = (id) => ROOMS.find((r) => r.id === id);
 
